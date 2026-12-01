@@ -28,7 +28,7 @@ public class BoardTests
     public void LastIndex_IsCountMinusOne()
     {
         var board = new Board(new SmallBoard().CreateCells(), 6);
-        Assert.AreEqual(19, board.LastIndex);
+        Assert.AreEqual(20, board.LastIndex);
     }
 
     [TestMethod]
@@ -45,8 +45,6 @@ public class BoardTests
         Assert.ThrowsException<ArgumentOutOfRangeException>(() => board.GetCell(-1));
     }
 
-    // ---------- GetUpcomingSpecialCells ----------
-
     [TestMethod]
     public void UpcomingSpecial_NegativeFromIndex_Throws()
     {
@@ -58,7 +56,7 @@ public class BoardTests
     public void UpcomingSpecial_OutOfRangeIndex_Throws()
     {
         var board = new Board(new SmallBoard().CreateCells(), 6);
-        Assert.ThrowsException<ArgumentOutOfRangeException>(() => board.GetUpcomingSpecialCells(20));
+        Assert.ThrowsException<ArgumentOutOfRangeException>(() => board.GetUpcomingSpecialCells(21));
     }
 
 

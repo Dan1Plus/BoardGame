@@ -1,6 +1,6 @@
 ﻿namespace BoardGame.Core;
 
-//средняя по размерам карта (50 клеточек)
+//средняя по размерам карта (51 клеточка)
 public sealed class MediumBoard : IBoardVariant
 {
     public string Name => "Средняя";
@@ -57,5 +57,6 @@ public sealed class MediumBoard : IBoardVariant
         new(CellType.SkipTurn),
         new(CellType.MoveBack, 2),
         new(CellType.Normal),
+        new(CellType.Normal)
     };
 }

@@ -1,6 +1,6 @@
 ﻿namespace BoardGame.Core;
 
-//маленькая по размеру карта (20 клеточек)
+//маленькая по размеру карта (21 клеточка)
 
 public sealed class SmallBoard : IBoardVariant
 {
@@ -28,5 +28,6 @@ public sealed class SmallBoard : IBoardVariant
         new(CellType.SkipTurn),
         new(CellType.Normal),
         new(CellType.Normal),
+        new(CellType.Normal)
     };
 }

@@ -21,10 +21,11 @@ public sealed class Player
         SkipNextTurn = false;
     }
 
-    //метод передвижения игрока на steps клеток 
-    public void Move(int steps)
+    //метод передвижения игрока
+    public void MoveTo(int position)
     {
-        Position += steps;
+        if (position < 0) throw new ArgumentOutOfRangeException(nameof(position), "ОШИБКА! Позиция не может быть отрицательной");
+        Position = position;
     }
 
     //смена флага о пропуске следующего хода

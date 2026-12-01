@@ -37,7 +37,7 @@ public class PlayerTests
     public void Move_PositiveSteps_IncreasesPosition()
     {
         var player = new Player("Аня", startPosition: 3);
-        player.Move(4);
+        player.MoveTo(7);
         Assert.AreEqual(7, player.Position);
     }
 
