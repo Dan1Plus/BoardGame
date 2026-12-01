@@ -1,4 +1,6 @@
 ﻿namespace BoardGame.Core;
+
+//класс клетки игрового поля
 public sealed class Cell
 {
     public CellType Type { get; }
