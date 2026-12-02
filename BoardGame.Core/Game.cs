@@ -5,6 +5,7 @@ public sealed class Game
 {
     //игровое поле
     private readonly Board _board;
+    public Board Board => _board;
     //игральный кубик
     private readonly Dice _dice;
     //состояние игры

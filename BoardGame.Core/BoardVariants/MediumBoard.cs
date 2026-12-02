@@ -57,6 +57,6 @@ public sealed class MediumBoard : IBoardVariant
         new(CellType.SkipTurn),
         new(CellType.MoveBack, 2),
         new(CellType.Normal),
-        new(CellType.Normal)
+        new(CellType.Finish)
     };
 }

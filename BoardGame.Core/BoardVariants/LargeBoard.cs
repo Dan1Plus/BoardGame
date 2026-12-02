@@ -35,6 +35,8 @@ public sealed class LargeBoard : IBoardVariant
         cells[77] = new Cell(CellType.SkipTurn);
         cells[93] = new Cell(CellType.SkipTurn);
 
+        cells[100] = new Cell(CellType.Finish);
+
         return cells;
     }
 }

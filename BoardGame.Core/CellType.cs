@@ -6,5 +6,6 @@ public enum CellType
     Normal,
     SkipTurn,
     MoveBack,
-    MoveForward
+    MoveForward,
+    Finish
 }

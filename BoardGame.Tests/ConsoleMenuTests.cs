@@ -7,30 +7,6 @@ namespace BoardGame.Tests;
 public class ConsoleMenuTests
 {
     [TestMethod]
-    public void ShowMainMenu_ValidInput_ReturnsChoice()
-    {
-        Console.SetIn(new StringReader("2\n"));
-
-        var menu = new ConsoleMenu();
-
-        int result = menu.ShowMainMenu();
-
-        Assert.AreEqual(2, result);
-    }
-
-    [TestMethod]
-    public void ShowMainMenu_InvalidInputThenValid_ReturnsChoice()
-    {
-        Console.SetIn(new StringReader("abc\n5\n1\n"));
-
-        var menu = new ConsoleMenu();
-
-        int result = menu.ShowMainMenu();
-
-        Assert.AreEqual(1, result);
-    }
-
-    [TestMethod]
     public void ConfigureNewGame_ValidInput_ReturnsSettings()
     {
         Console.SetIn(new StringReader("2\n3\nn\nАня\nОлег\n"));

@@ -7,7 +7,8 @@ public class ConsoleMenu
     //главное меню
     public int ShowMainMenu()
     {
-        Console.WriteLine("========== BOARD GAME ==========");
+        Console.Clear();
+        Console.WriteLine("========== ГЛАВНОЕ МЕНЮ ==========");
         Console.WriteLine("1. Новая игра");
         Console.WriteLine("2. Загрузить игру");
         Console.WriteLine("3. Выход");

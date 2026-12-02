@@ -3,7 +3,7 @@
 namespace BoardGame;
 
 //класс вывода работы игры в консоль
-internal class  ConsoleRender
+public class ConsoleRender
 {
     //показ интро при запуске приложения
     public void ShowApplicationBanner()
@@ -31,14 +31,25 @@ internal class  ConsoleRender
             Console.WriteLine(
                 $"{i + 1}. {state.Players[i].Name}");
         }
-
-        Console.WriteLine("\nУдачи!");
+        Console.Write("\nУ");
+        Thread.Sleep(500);
+        Console.Write("Д");
+        Thread.Sleep(500);
+        Console.Write("А");
+        Thread.Sleep(500);
+        Console.Write("Ч");
+        Thread.Sleep(500);
+        Console.Write("И");
+        Thread.Sleep(500);
+        Console.Write("!");
+        Thread.Sleep(500);
     }
 
     //текущее состояние игры
     public void ShowGameState(GameState state, IBoardVariant boardVariant)
     {
-        Console.WriteLine("\n========== ТЕКУЩЕЕ СОСТОЯНИЕ ==========");
+        Console.Clear();
+        Console.WriteLine("========== ТЕКУЩЕЕ СОСТОЯНИЕ ==========");
         Console.WriteLine($"Карта: {boardVariant.Name}");
 
         for (int i = 0; i < state.Players.Count; i++)
@@ -66,13 +77,24 @@ internal class  ConsoleRender
             return;
         }
 
-        Console.WriteLine($"{player.Name} бросает кубик: {result.DiceValue}");
+        Console.Write($"\n{player.Name} бросает кубик: ");
+        Thread.Sleep(500);
+        Console.Write(".");
+        Thread.Sleep(500);
+        Console.Write(".");
+        Thread.Sleep(500);
+        Console.WriteLine(".");
+        Thread.Sleep(500);
+        Console.Write($"Выпало: ");
+        Thread.Sleep(500);
+        Console.WriteLine(result.DiceValue);
+        Thread.Sleep(500);
         Console.WriteLine($"Позиция до броска: {result.FromPosition}");
         Console.WriteLine($"Позиция после броска: {result.ToPositionAfterDice}");
 
         if (result.CellTypeHit != CellType.Normal)
         {
-            Console.WriteLine($"Попадание на особую клетку: {result.CellTypeHit} ({result.CellValue})");
+            Console.WriteLine($"Попадание на особую клетку: {GetCellDescription(result.CellTypeHit, result.CellValue)}");
             if (result.CellTypeHit != CellType.SkipTurn)
             {
                 Console.WriteLine($"Произошло перемещение на позицию: {result.FinalPosition}");
@@ -86,21 +108,23 @@ internal class  ConsoleRender
 
         if (result.PlayerReachedFinish)
         {
-            Console.WriteLine($"{player.Name} достиг финиша!");
+            Console.WriteLine($"{player.Name} уже на финише!");
         }
     }
 
     //завершение игры
     public void ShowGameFinished(GameState state)
     {
-        Console.WriteLine("\n========== ИГРА ЗАВЕРШЕНА ==========");
+        Console.Clear();
+        Console.WriteLine("========== ИГРА ЗАВЕРШЕНА ==========");
         Console.WriteLine("До финиша доехали:");
 
         for (int i = 0; i < state.WinnerIndices.Count; i++)
         {
-            Console.WriteLine($"{i + 1}. {state.Players[state.WinnerIndices[i]].Name}");
+            Thread.Sleep(500);
+            Console.WriteLine($"{state.Players[state.WinnerIndices[i]].Name}");
         }
-
+        Thread.Sleep(500);
         Console.WriteLine("\nПоздравляем победителей!");
     }
 
@@ -113,9 +137,9 @@ internal class  ConsoleRender
         {
             Console.WriteLine("Специальные клетки не замечены");
             return;
-        }    
+        }
 
-        foreach (var (index, cell) in specialCells) Console.WriteLine($"Клетка {index}: {cell.Type}, значение: {cell.Value}");
+        foreach (var (index, cell) in specialCells) Console.WriteLine($"Клетка {index}: {GetCellDescription(cell.Type, cell.Value)}");
     }
 
     //сообщение об успешном сохранении
@@ -127,7 +151,19 @@ internal class  ConsoleRender
     //сообщение об ошибке
     public void ShowError(string message)
     {
-        Console.WriteLine($"\nОшибка: {message}");
+        Console.WriteLine($"\n{message}");
+    }
+
+    //текстовое отображение особых клеток
+    private string GetCellDescription(CellType type, int value)
+    {
+        return type switch
+        {
+            CellType.MoveBack => $"Поворот не туда (откат на {value})",
+            CellType.MoveForward => $"Быстрый путь (продвижение вперёд на {value})",
+            CellType.SkipTurn => "Яма (пропуск хода)",
+            CellType.Finish => "Финиш"
+        };
     }
 }
 

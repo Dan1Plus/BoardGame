@@ -28,6 +28,6 @@ public sealed class SmallBoard : IBoardVariant
         new(CellType.SkipTurn),
         new(CellType.Normal),
         new(CellType.Normal),
-        new(CellType.Normal)
+        new(CellType.Finish)
     };
 }
