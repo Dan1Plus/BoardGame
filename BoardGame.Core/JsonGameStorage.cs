@@ -2,7 +2,7 @@
 
 namespace BoardGame.Core;
 
-//
+//класс сохранения и загрузки состояния игры
 public sealed class JsonGameStorage : IGameStorage
 {
     //поля для читаемого вида у json-файла
@@ -31,6 +31,9 @@ public sealed class JsonGameStorage : IGameStorage
         //десериализация строки в GameStateDto
         var dto = JsonSerializer.Deserialize<GameStateDto>(json, Options) ?? throw new InvalidOperationException("Пустой файл сохранения");
 
+        //проверка валидации полученной Dto
+        ValidateDto(dto);
+
         return FromDto(dto);
     }
 
@@ -40,6 +43,8 @@ public sealed class JsonGameStorage : IGameStorage
         return new GameStateDto
         {
             BoardId = state.BoardId,
+            DiceMinValue = state.DiceMinValue,
+            DiceMaxValue = state.DiceMaxValue,
             Players = state.Players.Select(p => new PlayerDto
             {
                 Name = p.Name,
@@ -47,7 +52,7 @@ public sealed class JsonGameStorage : IGameStorage
                 SkipNextTurn = p.SkipNextTurn,
             }).ToList(),
             CurrentPlayerIndex = state.CurrentPlayerIndex,
-            WinnerIndices = state.WinnerIndices.ToList(),
+            WinnerIndices = state.WinnerIndices,
             IsFinished = state.IsFinished
         };
     }
@@ -66,20 +71,31 @@ public sealed class JsonGameStorage : IGameStorage
         }
 
         //GameState через конструктор
-        var state = new GameState(dto.BoardId, players, dto.CurrentPlayerIndex);
+        var state = new GameState(dto.BoardId, players, dto.DiceMinValue, dto.DiceMaxValue, dto.CurrentPlayerIndex);
 
         //победители — через SetWinner
-        if (dto.WinnerIndices != null)
-        {
-            foreach (var winnerIndex in dto.WinnerIndices) state.SetWinner(winnerIndex);
+        foreach (var winnerIndex in dto.WinnerIndices)
+            state.SetWinner(winnerIndex);
 
-            //флаг завершения — через Finish (только если есть победители)
-            if (dto.IsFinished)
-            {
-                if (dto.WinnerIndices.Count == 0) throw new InvalidOperationException("ОШИБКА! Файл сохранения повреждён: IsFinished = true, но победителей нет");
-                state.Finish();
-            }
-        }
+        //флаг завершения — через Finish
+        if (dto.IsFinished)
+            state.Finish();
         return state;
+    }
+
+    //проверка на целостность загруженных данных
+    private static void ValidateDto(GameStateDto dto)
+    {
+        if (string.IsNullOrWhiteSpace(dto.BoardId))
+            throw new InvalidOperationException("ОШИБКА! Файл сохранения повреждён: отсутствует ID карты");
+
+        if (dto.Players == null)
+            throw new InvalidOperationException("ОШИБКА! Файл сохранения повреждён: отсутствует список игроков");
+
+        if (dto.WinnerIndices == null)
+            throw new InvalidOperationException("ОШИБКА! Файл сохранения повреждён: отсутствует список победителей");
+
+        if (dto.IsFinished && dto.WinnerIndices.Count == 0)
+            throw new InvalidOperationException("ОШИБКА! Файл сохранения повреждён: завершённая игра не имеет победителей");
     }
 }

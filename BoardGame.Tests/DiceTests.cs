@@ -6,30 +6,18 @@ public class DiceTests
 {
 
     [TestMethod]
-    public void Constructor_DefaultValues_MinIs1MaxIs6()
+    public void Constructor_MinIs1MaxIs6()
     {
-        var dice = new Dice();
+        var dice = new Dice(1,6);
 
         Assert.AreEqual(1, dice.MinValue);
         Assert.AreEqual(6, dice.MaxValue);
     }
 
     [TestMethod]
-    public void Constructor_MinLessThanOne_Throws()
+    public void Roll_AlwaysInRange1To6()
     {
-        Assert.ThrowsException<ArgumentOutOfRangeException>(() => new Dice(minValue: 0, maxValue: 6));
-    }
-
-    [TestMethod]
-    public void Constructor_MaxLessThanMin_Throws()
-    {
-        Assert.ThrowsException<ArgumentOutOfRangeException>(() => new Dice(minValue: 6, maxValue: 3));
-    }
-
-    [TestMethod]
-    public void Roll_DefaultDice_AlwaysInRange1To6()
-    {
-        var dice = new Dice();
+        var dice = new Dice(1,6);
 
         for (int i = 0; i < 1000; i++)
         {

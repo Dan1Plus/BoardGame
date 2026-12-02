@@ -40,18 +40,20 @@ public sealed class Game
             if (isEndOfRound && _state.WinnerIndices.Count > 0) _state.Finish();
             else _state.NextPlayer();
 
-            return new MoveResult(
-                playerIndex: playerIndex,
-                diceValue: 0,
-                fromPosition: player.Position,
-                toPositionAfterDice: player.Position,
-                cellTypeHit: CellType.Normal,
-                cellValue: 0,
-                finalPosition: player.Position,
-                wasSkipTurnConsumed: true,
-                skippedTurn: false,
-                playerReachedFinish: false,
-                gameFinished: _state.IsFinished);
+            return new MoveResult
+            {
+                PlayerIndex = playerIndex,
+                DiceValue = 0,
+                FromPosition = player.Position,
+                ToPositionAfterDice = player.Position,
+                CellTypeHit = CellType.Normal,
+                CellValue = 0,
+                FinalPosition = player.Position,
+                WasSkipTurnConsumed = true,
+                SkippedTurn = false,
+                PlayerReachedFinish = false,
+                GameFinished = _state.IsFinished 
+            };
         }
 
         //сценарий обычного хода
@@ -93,17 +95,19 @@ public sealed class Game
         if (isEndOfRound && _state.WinnerIndices.Count > 0) _state.Finish();
         else _state.NextPlayer();
 
-        return new MoveResult(
-            playerIndex: playerIndex,
-            diceValue: diceValue,
-            fromPosition: fromPosition,
-            toPositionAfterDice: toPositionAfterDice,
-            cellTypeHit: cell.Type,
-            cellValue: cell.Value,
-            finalPosition: finalPosition,
-            wasSkipTurnConsumed: false,
-            skippedTurn: skippedTurn,
-            playerReachedFinish: playerReachedFinish,
-            gameFinished: _state.IsFinished);
+        return new MoveResult 
+        {
+            PlayerIndex = playerIndex,
+            DiceValue = diceValue,
+            FromPosition = fromPosition,
+            ToPositionAfterDice = toPositionAfterDice,
+            CellTypeHit = cell.Type,
+            CellValue = cell.Value,
+            FinalPosition = finalPosition,
+            WasSkipTurnConsumed = false,
+            SkippedTurn = skippedTurn,
+            PlayerReachedFinish = playerReachedFinish,
+            GameFinished = _state.IsFinished 
+        };
     }
 }

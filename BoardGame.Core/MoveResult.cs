@@ -4,61 +4,35 @@
 public sealed class MoveResult
 {
     //кто ходил
-    public int PlayerIndex { get; }
+    public required int PlayerIndex { get; init; }
 
     //значение на кубике
-    public int DiceValue { get; }
+    public required int DiceValue { get; init; }
 
     //откуда игрок начал ход
-    public int FromPosition { get; }
+    public required int FromPosition { get; init; }
 
     //куда пришёл по кубику
-    public int ToPositionAfterDice { get; }
+    public required int ToPositionAfterDice { get; init; }
 
     //тип клетки, на которую попал
-    public CellType CellTypeHit { get; }
+    public required CellType CellTypeHit { get; init; }
 
     //значение эффекта клетки
-    public int CellValue { get; }
+    public required int CellValue { get; init; }
 
     //итоговая позиция после всех эффектов
-    public int FinalPosition { get; }
+    public required int FinalPosition { get; init; }
 
     //этот ход был пропущен
-    public bool WasSkipTurnConsumed { get; }
+    public required bool WasSkipTurnConsumed { get; init; }
 
     //игрок теперь пропускает следующий ход
-    public bool SkippedTurn { get; }
+    public required bool SkippedTurn { get; init; }
 
     //игрок дошёл до финиша за этот ход?
-    public bool PlayerReachedFinish { get; }
+    public required bool PlayerReachedFinish { get; init; }
 
     //игра закончилась после этого хода?
-    public bool GameFinished {get;}
-
-    public MoveResult(
-        int playerIndex,
-        int diceValue,
-        int fromPosition,
-        int toPositionAfterDice,
-        CellType cellTypeHit,
-        int cellValue,
-        int finalPosition,
-        bool wasSkipTurnConsumed,
-        bool skippedTurn,
-        bool playerReachedFinish,
-        bool gameFinished)
-    {
-        PlayerIndex = playerIndex;
-        DiceValue = diceValue;
-        FromPosition = fromPosition;
-        ToPositionAfterDice = toPositionAfterDice;
-        CellTypeHit = cellTypeHit;
-        CellValue = cellValue;
-        FinalPosition = finalPosition;
-        WasSkipTurnConsumed = wasSkipTurnConsumed;
-        SkippedTurn = skippedTurn;
-        PlayerReachedFinish = playerReachedFinish;
-        GameFinished = gameFinished;
-    }
+    public required bool GameFinished {get; init; }
 }

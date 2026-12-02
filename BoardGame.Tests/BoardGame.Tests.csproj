@@ -24,6 +24,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BoardGame.Core\BoardGame.Core.csproj" />
+    <ProjectReference Include="..\BoardGame\BoardGame.csproj" />
   </ItemGroup>
 
   <ItemGroup>

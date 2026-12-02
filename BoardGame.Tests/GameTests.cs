@@ -6,18 +6,18 @@ namespace BoardGame.Tests;
 public class GameTests
 {
     [TestMethod]
-    public void Constructor_NullBoard_Throws() => Assert.ThrowsException<ArgumentNullException>(() => new Game(null, new Dice(), new GameState("Small", new List<Player> { new Player("Аня") })));
+    public void Constructor_NullBoard_Throws() => Assert.ThrowsException<ArgumentNullException>(() => new Game(null, new Dice(1,6), new GameState("Small", new List<Player> { new Player("Аня") }, 1, 6)));
 
     [TestMethod]
-    public void Constructor_NullDice_Throws() => Assert.ThrowsException<ArgumentNullException>(() => new Game(new Board(new SmallBoard().CreateCells(), 6), null, new GameState("Small", new List<Player> { new Player("Аня") })));
+    public void Constructor_NullDice_Throws() => Assert.ThrowsException<ArgumentNullException>(() => new Game(new Board(new SmallBoard().CreateCells(), 6), null, new GameState("Small", new List<Player> { new Player("Аня") },1,6)));
 
     [TestMethod]
-    public void Constructor_NullState_Throws() => Assert.ThrowsException<ArgumentNullException>(() => new Game(new Board(new SmallBoard().CreateCells(), 6), new Dice(), null));
+    public void Constructor_NullState_Throws() => Assert.ThrowsException<ArgumentNullException>(() => new Game(new Board(new SmallBoard().CreateCells(), 6), new Dice(1,6), null));
 
     [TestMethod]
     public void MakeMove_PlainBoard_PositionInValidRange()
     {
-        Game game = new Game(new Board(new SmallBoard().CreateCells(), 6), new Dice(), new GameState("Small", new List<Player> { new Player("Аня") }));
+        Game game = new Game(new Board(new SmallBoard().CreateCells(), 6), new Dice(1,6), new GameState("Small", new List<Player> { new Player("Аня") }, 1, 6));
 
         var result = game.MakeMove();
 
@@ -33,11 +33,11 @@ public class GameTests
     [TestMethod]
     public void MakeMove_SkipNextTurn_ConsumesSkipAndStaysInPlace()
     {
-        var state = new GameState("Small", new List<Player> { new Player("Аня") });
+        var state = new GameState("Small", new List<Player> { new Player("Аня") }, 1, 6);
         state.Players[0].MoveTo(4);
         state.Players[0].SkipTurn();
 
-        var game = new Game(new Board(new SmallBoard().CreateCells(), 6), new Dice(), state);
+        var game = new Game(new Board(new SmallBoard().CreateCells(), 6), new Dice(1,6), state);
         var result = game.MakeMove();
 
         Assert.IsTrue(result.WasSkipTurnConsumed);
@@ -50,9 +50,9 @@ public class GameTests
     [TestMethod]
     public void MakeMove_FromPosition14_AnyDiceReachesFinish()
     {
-        var state = new GameState("Small", new List<Player> { new Player("Аня") });
+        var state = new GameState("Small", new List<Player> { new Player("Аня") }, 1, 6);
         state.Players[0].MoveTo(19);
-        var game = new Game(new Board(new SmallBoard().CreateCells(), 6), new Dice(), state);
+        var game = new Game(new Board(new SmallBoard().CreateCells(), 6), new Dice(1,6), state);
 
         var result = game.MakeMove();
 
@@ -66,9 +66,9 @@ public class GameTests
     [TestMethod]
     public void MakeMove_PlayerFinishes_NotEndOfRound_GameNotFinished()
     {
-        var state = new GameState("Small", new List<Player> { new Player("Аня"), new Player("Олег") });
+        var state = new GameState("Small", new List<Player> { new Player("Аня"), new Player("Олег") },1,6);
         state.Players[0].MoveTo(19);
-        var game = new Game(new Board(new SmallBoard().CreateCells(), 6), new Dice(), state);
+        var game = new Game(new Board(new SmallBoard().CreateCells(), 6), new Dice(1,6), state);
 
         game.MakeMove();
 

@@ -3,7 +3,7 @@
 //DTO для сериализации игрока
 public sealed class PlayerDto
 {
-    public string Name { get; set; }
-    public int Position { get; set; }
-    public bool SkipNextTurn { get; set; }
+    public required string Name { get; init; }
+    public required int Position { get; init; }
+    public required bool SkipNextTurn { get; init; }
 }

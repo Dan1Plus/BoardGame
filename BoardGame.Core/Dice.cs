@@ -8,12 +8,8 @@ public sealed class Dice
     //максимальное значение игрального кубика
     public int MaxValue {  get; }
 
-    public Dice(int minValue = 1, int maxValue = 6)
+    public Dice(int minValue, int maxValue)
     {
-        if (minValue < 1) throw new ArgumentOutOfRangeException(nameof(minValue),"Минимум кубика должен быть >= 1");
-
-        if (maxValue < minValue) throw new ArgumentOutOfRangeException(nameof(maxValue), "Максимум кубика должен быть >= минимума");
-
         MinValue = minValue;
         MaxValue = maxValue;
     }
