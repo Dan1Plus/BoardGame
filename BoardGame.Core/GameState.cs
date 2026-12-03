@@ -24,7 +24,7 @@ public sealed class GameState
 
         if (players is null) throw new ArgumentNullException(nameof(players));
 
-        if (players.Count < 1 || players.Count > 4) throw new ArgumentException("ОШИБКА! Должен быть хотя бы один игрок", nameof(players));
+        if (players.Count < 1 || players.Count > 4) throw new ArgumentException("ОШИБКА! Игроков должно быть от 1 до 4", nameof(players));
 
         if (currentPlayerIndex < 0 || currentPlayerIndex >= players.Count) throw new ArgumentOutOfRangeException(nameof(currentPlayerIndex), $"Индекс текущего игрока {currentPlayerIndex} вне диапазона [0..{players.Count - 1}]");
 

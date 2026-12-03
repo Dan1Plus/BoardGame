@@ -125,7 +125,9 @@ public class GameApp
             }
 
             //реализация сценариев от игрока во время игры
-            int choice = _menu.ShowGameMenu();
+            int choice;
+            if (!player.SkipNextTurn) choice = _menu.ShowGameMenu();
+            else choice = _menu.ShowGameMenuForSkipTurn();
 
             switch (choice)
             {
@@ -133,8 +135,11 @@ public class GameApp
                 case 1:
                     {
                         MoveResult result = game.MakeMove();
-                        _render.ShowMoveResult(result, game.State);
-                        Waiter();
+                        if (!result.WasSkipTurnConsumed)
+                        {
+                            _render.ShowMoveResult(result, game.State);
+                            Waiter();
+                        }    
                         break;
                     }
 

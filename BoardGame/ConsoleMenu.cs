@@ -82,6 +82,16 @@ public class ConsoleMenu
         return ReadIntInRange("Ваш выбор: ", 1, 3);
     }
 
+    public int ShowGameMenuForSkipTurn()
+    {
+        Console.WriteLine("\n========== ИГРА ==========");
+        Console.WriteLine("1. Пропустить ход");
+        Console.WriteLine("2. Сохранить игру");
+        Console.WriteLine("3. Вернуться в главное меню");
+
+        return ReadIntInRange("Ваш выбор: ", 1, 3);
+    }
+
     //ввод целого числа в заданном диапазоне (вспомогательный метод)
     private int ReadIntInRange(string message, int min, int max)
     {

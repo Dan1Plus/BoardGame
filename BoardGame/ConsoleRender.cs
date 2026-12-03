@@ -8,10 +8,12 @@ public class ConsoleRender
     //показ интро при запуске приложения
     public void ShowApplicationBanner()
     {
-        Console.WriteLine("==================================");
-        Console.WriteLine("             ГОНОЧКИ              ");
-        Console.WriteLine("    разработчик: Данила Плясунов  ");
-        Console.WriteLine("==================================");
+        Console.WriteLine("=============ГОНОЧКИ==============");
+        Thread.Sleep(400);
+        Console.Write("    разработчик:");
+        Thread.Sleep(400);
+        Console.WriteLine(" Данила Плясунов  ");
+        Thread.Sleep(600);
     }
 
     //начало новой игры
@@ -95,7 +97,7 @@ public class ConsoleRender
         if (result.CellTypeHit != CellType.Normal)
         {
             Console.WriteLine($"Попадание на особую клетку: {GetCellDescription(result.CellTypeHit, result.CellValue)}");
-            if (result.CellTypeHit != CellType.SkipTurn)
+            if (result.CellTypeHit != CellType.SkipTurn && result.CellTypeHit != CellType.Finish)
             {
                 Console.WriteLine($"Произошло перемещение на позицию: {result.FinalPosition}");
             }
